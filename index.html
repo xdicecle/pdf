@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>My Interactive PDF</title>
+  <style>
+    html, body, iframe { margin: 0; width: 100%; height: 100%; border: 0; }
+  </style>
+</head>
+<body>
+  <iframe
+    id="pdfFrame"
+    width="100%"
+    height="800"
+    style="border: none;"
+    title="PDF Viewer">
+  </iframe>
+  <script>
+    const pdfUrl = new URL("Web-magazine-page.pdf", window.location.href).href;
+    const viewerUrl = `https://mozilla.github.io/pdf.js/web/viewer.html?file=${encodeURIComponent(pdfUrl)}`;
+    document.getElementById("pdfFrame").src = viewerUrl;
+  </script>
+</body>
+</html>
